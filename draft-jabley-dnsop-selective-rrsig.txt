@@ -4,9 +4,9 @@
 
 Domain Name System Operations                                   J. Abley
 Internet-Draft                                                Cloudflare
-Updates: 4035 (if approved)                             17 December 2026
+Updates: 4035 (if approved)                             21 December 2026
 Intended status: Standards Track                                        
-Expires: 20 June 2027
+Expires: 24 June 2027
 
 
   Selective Inclusion of DNSSEC Signatures in Authoritative Responses
@@ -33,11 +33,11 @@ About This Document
 
    This note is to be removed before publishing as an RFC.
 
-   The latest revision of this draft can be found at
-   https://ableyjoe.github.io/draft-jabley-dnsop-selective-rrsig/draft-
-   jabley-dnsop-selective-rrsig.html.  Status information for this
-   document may be found at https://datatracker.ietf.org/doc/draft-
-   jabley-dnsop-selective-rrsig/.
+   The latest revision of this draft can be found at https://draft-
+   jabley.github.io/draft-jabley-dnsop-selective-rrsig/draft-jabley-
+   dnsop-selective-rrsig.html.  Status information for this document may
+   be found at https://datatracker.ietf.org/doc/draft-jabley-dnsop-
+   selective-rrsig/.
 
    Discussion of this document takes place on the Domain Name System
    Operations Working Group mailing list (mailto:dnsop@ietf.org), which
@@ -45,7 +45,7 @@ About This Document
    Subscribe at https://www.ietf.org/mailman/listinfo/dnsop/.
 
    Source for this draft and an issue tracker can be found at
-   https://github.com/ableyjoe/draft-jabley-dnsop-selective-rrsig.
+   https://github.com/draft-jabley/draft-jabley-dnsop-selective-rrsig.
 
 Status of This Memo
 
@@ -62,7 +62,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 20 June 2027.
+   This Internet-Draft will expire on 24 June 2027.
 
 Copyright Notice
 
