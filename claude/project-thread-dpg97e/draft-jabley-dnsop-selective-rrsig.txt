@@ -691,8 +691,8 @@ Table of Contents
               Abley, J., "Supporting Post-Quantum Algorithms in DNSSEC
               with Local Resolver Policy", Work in Progress, Internet-
               Draft, draft-jabley-dnsop-local-signing-algorithm-policy-
-              01, 2026, <https://datatracker.ietf.org/doc/html/draft-
-              jabley-dnsop-local-signing-algorithm-policy-01>.
+              02, 2026, <https://datatracker.ietf.org/doc/html/draft-
+              jabley-dnsop-local-signing-algorithm-policy-02>.
 
    [I-D.jabley-dnsop-pq-dnssec-transition]
               Abley, J., "A Transition Plan for Post-Quantum DNSSEC",
