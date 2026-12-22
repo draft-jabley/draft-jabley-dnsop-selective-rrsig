@@ -78,7 +78,7 @@ informative:
       organization: Cloudflare
     date: 2026
     seriesinfo:
-      Internet-Draft: draft-jabley-dnsop-pq-dnssec-transition-00
+      Internet-Draft: draft-jabley-dnsop-pq-dnssec-transition-01
     refcontent: Work in Progress
   I-D.jabley-dnsop-local-signing-algorithm-policy:
     title: "Supporting Post-Quantum Algorithms in DNSSEC with Local Resolver Policy"
@@ -717,6 +717,8 @@ draft-jabley-dnsop-pq-dnssec-transition.
 
 Spelled RRSet consistently, named the models used in the note on the
 use of AI tools, and added this change history.
+
+Updated the references to companion drafts.
 
 
 # Acknowledgments
