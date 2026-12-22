@@ -466,7 +466,8 @@ While a zone is signed with a traditional algorithm that is a
 Validation-Mandatory Algorithm and a post-quantum algorithm that is
 not, post-quantum signatures can be omitted from responses to
 selected clients, and traditional signatures cannot. This is the
-dual-signing workstream of the transition plan in {{I-D.jabley-dnsop-pq-dnssec-transition}}.
+authoritative workstream of the transition plan in
+{{I-D.jabley-dnsop-pq-dnssec-transition}}.
 
 If the post-quantum algorithm becomes a Validation-Mandatory
 Algorithm, either set of signatures can be omitted. Choosing which to
