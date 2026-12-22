@@ -465,8 +465,9 @@ changes as that status changes.
 While a zone is signed with a traditional algorithm that is a
 Validation-Mandatory Algorithm and a post-quantum algorithm that is
 not, post-quantum signatures can be omitted from responses to
-selected clients, and traditional signatures cannot. This is phase 2
-of the transition plan in {{I-D.jabley-dnsop-pq-dnssec-transition}}.
+selected clients, and traditional signatures cannot. This is the
+authoritative workstream of the transition plan in
+{{I-D.jabley-dnsop-pq-dnssec-transition}}.
 
 If the post-quantum algorithm becomes a Validation-Mandatory
 Algorithm, either set of signatures can be omitted. Choosing which to
@@ -475,7 +476,7 @@ algorithms they support, rather than by their ability to receive
 large responses; that is out of scope for this document.
 
 Once the traditional algorithm has been removed from the zone and its
-DS RRSet, as in phase 4 of the plan, this document no longer applies
+DS RRSet, as in the final step of the plan, this document no longer applies
 to the zone unless it is signed with more than one post-quantum
 algorithm.
 
@@ -689,6 +690,34 @@ requirements unchanged and applies only to the composition of
 individual responses, and it uses the existing "Implement for DNSSEC
 Validation" column in {{DNSKEY-IANA}} rather than a new
 classification of algorithms.
+
+
+# Change History
+
+This section is intended to be removed before publication.
+
+## draft-jabley-dnsop-selective-rrsig-01
+
+Redefined the Reference Algorithm Set according to what a validator
+relies on, so that locally configured trust anchors are considered
+where a validator uses them. Described separately what an
+authoritative server can know. Advised validators whose trust anchors
+do not cover every algorithm to use a stream transport.
+
+Replaced the advice not to omit signatures while the trust anchors of
+a zone with no DS RRSet are changing with a rule for every zone:
+during a change, an algorithm counts only if it is a member of the set
+both before and after.
+
+Noted that signatures cannot currently be omitted for a zone whose
+only traditional algorithm is ECDSA P-384, and how that could change.
+
+Followed the change from phases to workstreams in
+draft-jabley-dnsop-pq-dnssec-transition.
+
+Spelled RRSet consistently, named the models used in the note on the
+use of AI tools, and added this change history.
+
 
 # Acknowledgments
 {:numbered="false"}
