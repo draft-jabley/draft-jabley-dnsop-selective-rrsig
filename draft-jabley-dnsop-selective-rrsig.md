@@ -409,9 +409,7 @@ using a stream transport for every query.
 ## Validators Behind Other Resolvers {#forwarding}
 
 Some validators send their queries to an upstream resolver or
-forwarder, and not to authoritative servers. {{INFER}} (Section 5.4)
-identifies the same problem for its own mechanism, and notes that
-forwarders that cache without validating are common.
+forwarder, and not to authoritative servers.
 
 A validator of this kind that accepts any valid signature is not
 affected by this document. The signatures that remain in a Reduced
@@ -424,7 +422,9 @@ authoritative servers. Using a stream transport to reach its upstream
 resolver does not help if that resolver received a Reduced Response
 over UDP and did not follow the advice in {{caching}}. Only the
 resolver that queries the authoritative servers can obtain the
-omitted signatures.
+omitted signatures. {{INFER}} (Section 5.4)
+identifies the same problem for its own mechanism, and notes that
+forwarders that cache without validating are common.
 
 Such a validator SHOULD NOT apply a local algorithm policy unless it
 is known that the resolvers it depends on obtain a full set of
