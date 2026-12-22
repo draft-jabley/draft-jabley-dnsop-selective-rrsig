@@ -1691,15 +1691,15 @@ changes as that status changes.<a href="#section-5.3-1" class="pilcrow">¶</a></
 <p id="section-5.3-2">While a zone is signed with a traditional algorithm that is a
 Validation-Mandatory Algorithm and a post-quantum algorithm that is
 not, post-quantum signatures can be omitted from responses to
-selected clients, and traditional signatures cannot. This is phase 2
-of the transition plan in <span>[<a href="#I-D.jabley-dnsop-pq-dnssec-transition" class="cite xref">I-D.jabley-dnsop-pq-dnssec-transition</a>]</span>.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
+selected clients, and traditional signatures cannot. This is the
+dual-signing workstream of the transition plan in <span>[<a href="#I-D.jabley-dnsop-pq-dnssec-transition" class="cite xref">I-D.jabley-dnsop-pq-dnssec-transition</a>]</span>.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
 <p id="section-5.3-3">If the post-quantum algorithm becomes a Validation-Mandatory
 Algorithm, either set of signatures can be omitted. Choosing which to
 omit for which clients would need a way of classifying clients by the
 algorithms they support, rather than by their ability to receive
 large responses; that is out of scope for this document.<a href="#section-5.3-3" class="pilcrow">¶</a></p>
 <p id="section-5.3-4">Once the traditional algorithm has been removed from the zone and its
-DS RRSet, as in phase 4 of the plan, this document no longer applies
+DS RRSet, as in the final step of the plan, this document no longer applies
 to the zone unless it is signed with more than one post-quantum
 algorithm.<a href="#section-5.3-4" class="pilcrow">¶</a></p>
 </section>
