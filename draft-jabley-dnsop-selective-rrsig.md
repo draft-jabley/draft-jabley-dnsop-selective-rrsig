@@ -110,18 +110,20 @@ informative:
 
 Signatures made with post-quantum algorithms are much larger than
 those made with the traditional algorithms in common use with DNSSEC.
-A zone that is signed with both kinds of algorithm during a
-transition produces responses that some resolvers, and some of the
-networks between them and authoritative servers, cannot receive
-reliably over UDP. This document allows an authoritative server to
-omit some of the RRSIG records that cover an RRSet in a response
-sent over UDP, provided that at least one signature remains that
-every conforming validator is able to use. Responses with omitted
-signatures are marked with an Extended DNS Error, and are never sent
-over stream transports, so that a resolver that wants every
-signature can always obtain them. Zone signing requirements are
-unchanged, and validators need no change to validate the responses.
-This document updates RFC 4035.
+A zone that is signed with both kinds of algorithm during a transition
+produces responses that some resolvers, and some of the networks
+between them and authoritative servers, cannot receive reliably over
+UDP.
+
+This document allows an authoritative server to omit some of the RRSIG
+records that cover an RRSet in a response sent over UDP, provided that
+at least one signature remains that every conforming validator is able
+to use. Responses with omitted signatures are marked with an Extended
+DNS Error, and are never sent over stream transports, so that a
+resolver that wants every signature can always obtain them.
+
+Zone signing requirements are unchanged, and validators need no change
+to validate the responses. This document updates RFC 4035.
 
 --- middle
 
@@ -718,7 +720,8 @@ draft-jabley-dnsop-pq-dnssec-transition.
 Spelled RRSet consistently, named the models used in the note on the
 use of AI tools, and added this change history.
 
-Updated the references to companion drafts.
+Split the abstract into paragraphs. Updated the references to
+companion drafts.
 
 
 # Acknowledgments
