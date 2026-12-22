@@ -1282,10 +1282,18 @@ This document updates RFC 4035.<a href="#section-abstract-1" class="pilcrow">¶<
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
-            <p id="section-toc.1-1.12.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.12.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-change-history" class="internal xref">Change History</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.1">
+                <p id="section-toc.1-1.12.2.1.1"><a href="#appendix-C.1" class="auto internal xref">C.1</a>.  <a href="#name-draft-jabley-dnsop-selectiv" class="internal xref">draft-jabley-dnsop-selective-rrsig-01</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+            <p id="section-toc.1-1.13.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
+            <p id="section-toc.1-1.14.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
 </li>
         </ul>
 </nav>
@@ -1691,15 +1699,16 @@ changes as that status changes.<a href="#section-5.3-1" class="pilcrow">¶</a></
 <p id="section-5.3-2">While a zone is signed with a traditional algorithm that is a
 Validation-Mandatory Algorithm and a post-quantum algorithm that is
 not, post-quantum signatures can be omitted from responses to
-selected clients, and traditional signatures cannot. This is phase 2
-of the transition plan in <span>[<a href="#I-D.jabley-dnsop-pq-dnssec-transition" class="cite xref">I-D.jabley-dnsop-pq-dnssec-transition</a>]</span>.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
+selected clients, and traditional signatures cannot. This is the
+authoritative workstream of the transition plan in
+<span>[<a href="#I-D.jabley-dnsop-pq-dnssec-transition" class="cite xref">I-D.jabley-dnsop-pq-dnssec-transition</a>]</span>.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
 <p id="section-5.3-3">If the post-quantum algorithm becomes a Validation-Mandatory
 Algorithm, either set of signatures can be omitted. Choosing which to
 omit for which clients would need a way of classifying clients by the
 algorithms they support, rather than by their ability to receive
 large responses; that is out of scope for this document.<a href="#section-5.3-3" class="pilcrow">¶</a></p>
 <p id="section-5.3-4">Once the traditional algorithm has been removed from the zone and its
-DS RRSet, as in phase 4 of the plan, this document no longer applies
+DS RRSet, as in the final step of the plan, this document no longer applies
 to the zone unless it is signed with more than one post-quantum
 algorithm.<a href="#section-5.3-4" class="pilcrow">¶</a></p>
 </section>
@@ -2149,23 +2158,53 @@ classification of algorithms.<a href="#appendix-B.3-1" class="pilcrow">¶</a></p
 </div>
 </section>
 </div>
-<div id="acknowledgments">
+<div id="change-history">
 <section id="appendix-C">
+      <h2 id="name-change-history">
+<a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-change-history" class="section-name selfRef">Change History</a>
+      </h2>
+<p id="appendix-C-1">This section is intended to be removed before publication.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
+<div id="draft-jabley-dnsop-selective-rrsig-01">
+<section id="appendix-C.1">
+        <h3 id="name-draft-jabley-dnsop-selectiv">
+<a href="#appendix-C.1" class="section-number selfRef">C.1. </a><a href="#name-draft-jabley-dnsop-selectiv" class="section-name selfRef">draft-jabley-dnsop-selective-rrsig-01</a>
+        </h3>
+<p id="appendix-C.1-1">Redefined the Reference Algorithm Set according to what a validator
+relies on, so that locally configured trust anchors are considered
+where a validator uses them. Described separately what an
+authoritative server can know. Advised validators whose trust anchors
+do not cover every algorithm to use a stream transport.<a href="#appendix-C.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-C.1-2">Replaced the advice not to omit signatures while the trust anchors of
+a zone with no DS RRSet are changing with a rule for every zone:
+during a change, an algorithm counts only if it is a member of the set
+both before and after.<a href="#appendix-C.1-2" class="pilcrow">¶</a></p>
+<p id="appendix-C.1-3">Noted that signatures cannot currently be omitted for a zone whose
+only traditional algorithm is ECDSA P-384, and how that could change.<a href="#appendix-C.1-3" class="pilcrow">¶</a></p>
+<p id="appendix-C.1-4">Followed the change from phases to workstreams in
+draft-jabley-dnsop-pq-dnssec-transition.<a href="#appendix-C.1-4" class="pilcrow">¶</a></p>
+<p id="appendix-C.1-5">Spelled RRSet consistently, named the models used in the note on the
+use of AI tools, and added this change history.<a href="#appendix-C.1-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="acknowledgments">
+<section id="appendix-D">
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-C-1">This document was prepared with the help of two AI tools. Claude Code
+<p id="appendix-D-1">This document was prepared with the help of two AI tools. Claude Code
 (Claude Opus 5.5, Anthropic) was used to explore ideas, to research prior work, to
 check statements about other documents and IANA registries, and to
 check the document for internal consistency. Lumo (Lumo Max 2.0, Proton) was
 used for an independent review of the document before submission. The
 text was written and edited by the author and by both tools, and it is
 difficult to assess precisely how much each contributed. The author
-reviewed the final text and is responsible for its content.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
+reviewed the final text and is responsible for its content.<a href="#appendix-D-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-D">
+<section id="appendix-E">
       <h2 id="name-authors-address">
 <a href="#name-authors-address" class="section-name selfRef">Author's Address</a>
       </h2>
