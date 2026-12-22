@@ -9,18 +9,18 @@
 <meta content="
        Signatures made with post-quantum algorithms are much larger than
 those made with the traditional algorithms in common use with DNSSEC.
-A zone that is signed with both kinds of algorithm during a
-transition produces responses that some resolvers, and some of the
-networks between them and authoritative servers, cannot receive
-reliably over UDP. This document allows an authoritative server to
-omit some of the RRSIG records that cover an RRSet in a response
-sent over UDP, provided that at least one signature remains that
-every conforming validator is able to use. Responses with omitted
-signatures are marked with an Extended DNS Error, and are never sent
-over stream transports, so that a resolver that wants every
-signature can always obtain them. Zone signing requirements are
-unchanged, and validators need no change to validate the responses.
-This document updates RFC 4035. 
+A zone that is signed with both kinds of algorithm during a transition
+produces responses that some resolvers, and some of the networks
+between them and authoritative servers, cannot receive reliably over
+UDP. 
+       This document allows an authoritative server to omit some of the RRSIG
+records that cover an RRSet in a response sent over UDP, provided that
+at least one signature remains that every conforming validator is able
+to use. Responses with omitted signatures are marked with an Extended
+DNS Error, and are never sent over stream transports, so that a
+resolver that wants every signature can always obtain them. 
+       Zone signing requirements are unchanged, and validators need no change
+to validate the responses. This document updates RFC 4035. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
 <meta content="dnssec" name="keyword">
@@ -1096,18 +1096,18 @@ svg {
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">Signatures made with post-quantum algorithms are much larger than
 those made with the traditional algorithms in common use with DNSSEC.
-A zone that is signed with both kinds of algorithm during a
-transition produces responses that some resolvers, and some of the
-networks between them and authoritative servers, cannot receive
-reliably over UDP. This document allows an authoritative server to
-omit some of the RRSIG records that cover an RRSet in a response
-sent over UDP, provided that at least one signature remains that
-every conforming validator is able to use. Responses with omitted
-signatures are marked with an Extended DNS Error, and are never sent
-over stream transports, so that a resolver that wants every
-signature can always obtain them. Zone signing requirements are
-unchanged, and validators need no change to validate the responses.
-This document updates RFC 4035.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+A zone that is signed with both kinds of algorithm during a transition
+produces responses that some resolvers, and some of the networks
+between them and authoritative servers, cannot receive reliably over
+UDP.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-2">This document allows an authoritative server to omit some of the RRSIG
+records that cover an RRSet in a response sent over UDP, provided that
+at least one signature remains that every conforming validator is able
+to use. Responses with omitted signatures are marked with an Extended
+DNS Error, and are never sent over stream transports, so that a
+resolver that wants every signature can always obtain them.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
+<p id="section-abstract-3">Zone signing requirements are unchanged, and validators need no change
+to validate the responses. This document updates RFC 4035.<a href="#section-abstract-3" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-about-this-document">
@@ -1969,11 +1969,11 @@ Error Codes" registry <span>[<a href="#RFC8914" class="cite xref">RFC8914</a>]</
 <dd class="break"></dd>
 <dt id="I-D.jabley-dnsop-local-signing-algorithm-policy">[I-D.jabley-dnsop-local-signing-algorithm-policy]</dt>
         <dd>
-<span class="refAuthor">Abley, J.</span>, <span class="refTitle">"Supporting Post-Quantum Algorithms in DNSSEC with Local Resolver Policy"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-jabley-dnsop-local-signing-algorithm-policy-01</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-local-signing-algorithm-policy-01">https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-local-signing-algorithm-policy-01</a>&gt;</span>. </dd>
+<span class="refAuthor">Abley, J.</span>, <span class="refTitle">"Supporting Post-Quantum Algorithms in DNSSEC with Local Resolver Policy"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-jabley-dnsop-local-signing-algorithm-policy-02</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-local-signing-algorithm-policy-02">https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-local-signing-algorithm-policy-02</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.jabley-dnsop-pq-dnssec-transition">[I-D.jabley-dnsop-pq-dnssec-transition]</dt>
         <dd>
-<span class="refAuthor">Abley, J.</span>, <span class="refTitle">"A Transition Plan for Post-Quantum DNSSEC"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-jabley-dnsop-pq-dnssec-transition-00</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-pq-dnssec-transition-00">https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-pq-dnssec-transition-00</a>&gt;</span>. </dd>
+<span class="refAuthor">Abley, J.</span>, <span class="refTitle">"A Transition Plan for Post-Quantum DNSSEC"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-jabley-dnsop-pq-dnssec-transition-01</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-pq-dnssec-transition-01">https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-pq-dnssec-transition-01</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.johani-dnsop-dnssec-alg-split">[I-D.johani-dnsop-dnssec-alg-split]</dt>
         <dd>
@@ -2184,6 +2184,8 @@ only traditional algorithm is ECDSA P-384, and how that could change.<a href="#a
 draft-jabley-dnsop-pq-dnssec-transition.<a href="#appendix-C.1-4" class="pilcrow">¶</a></p>
 <p id="appendix-C.1-5">Spelled RRSet consistently, named the models used in the note on the
 use of AI tools, and added this change history.<a href="#appendix-C.1-5" class="pilcrow">¶</a></p>
+<p id="appendix-C.1-6">Split the abstract into paragraphs. Updated the references to
+companion drafts.<a href="#appendix-C.1-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
