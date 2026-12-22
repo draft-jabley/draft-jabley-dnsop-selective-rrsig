@@ -700,18 +700,23 @@ This section is intended to be removed before publication.
 
 Redefined the Reference Algorithm Set according to what a validator
 relies on, so that locally configured trust anchors are considered
-where a validator uses them, and described separately what an
-authoritative server can know. Replaced the advice not to omit
-signatures while the trust anchors of a zone with no DS RRSet are
-changing with a rule for every zone: during a change, an algorithm
-counts only if it is a member of the set both before and after.
-Advised validators whose trust anchors do not cover every algorithm to
-use a stream transport. Noted that signatures cannot currently be
-omitted for a zone whose only traditional algorithm is ECDSA P-384,
-and how that could change. Followed the change from phases to
-workstreams in draft-jabley-dnsop-pq-dnssec-transition. Spelled RRSet
-consistently, and named the models used in the note on the use of AI
-tools. Added this change history.
+where a validator uses them. Described separately what an
+authoritative server can know. Advised validators whose trust anchors
+do not cover every algorithm to use a stream transport.
+
+Replaced the advice not to omit signatures while the trust anchors of
+a zone with no DS RRSet are changing with a rule for every zone:
+during a change, an algorithm counts only if it is a member of the set
+both before and after.
+
+Noted that signatures cannot currently be omitted for a zone whose
+only traditional algorithm is ECDSA P-384, and how that could change.
+
+Followed the change from phases to workstreams in
+draft-jabley-dnsop-pq-dnssec-transition.
+
+Spelled RRSet consistently, named the models used in the note on the
+use of AI tools, and added this change history.
 
 
 # Acknowledgments
