@@ -696,10 +696,6 @@ classification of algorithms.
 
 This section is intended to be removed before publication.
 
-## draft-jabley-dnsop-selective-rrsig-00
-
-Initial draft circulated for comment.
-
 ## draft-jabley-dnsop-selective-rrsig-01
 
 Redefined the Reference Algorithm Set according to what a validator
