@@ -113,8 +113,7 @@ Table of Contents
      B.2.  Client Signalling of Supported Algorithms
      B.3.  Relaxing Zone Signing Requirements
    Appendix C.  Change History
-     C.1.  draft-jabley-dnsop-selective-rrsig-00
-     C.2.  draft-jabley-dnsop-selective-rrsig-01
+     C.1.  draft-jabley-dnsop-selective-rrsig-01
    Acknowledgments
    Author's Address
 
@@ -867,11 +866,7 @@ Appendix C.  Change History
 
    This section is intended to be removed before publication.
 
-C.1.  draft-jabley-dnsop-selective-rrsig-00
-
-   Initial draft circulated for comment.
-
-C.2.  draft-jabley-dnsop-selective-rrsig-01
+C.1.  draft-jabley-dnsop-selective-rrsig-01
 
    Redefined the Reference Algorithm Set according to what a validator
    relies on, so that locally configured trust anchors are considered
