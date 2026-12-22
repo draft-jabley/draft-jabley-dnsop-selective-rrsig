@@ -1211,6 +1211,9 @@ to validate the responses. This document updates RFC 4035.<a href="#section-abst
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3">
                 <p id="section-toc.1-1.4.2.3.1"><a href="#section-4.3" class="auto internal xref">4.3</a>.  <a href="#name-caching" class="internal xref">Caching</a></p>
 </li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.4">
+                <p id="section-toc.1-1.4.2.4.1"><a href="#section-4.4" class="auto internal xref">4.4</a>.  <a href="#name-validators-behind-other-res" class="internal xref">Validators Behind Other Resolvers</a></p>
+</li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
@@ -1560,7 +1563,8 @@ such as the "harden-algo-downgrade" option of Unbound
 <span>[<a href="#UNBOUND-CONF" class="cite xref">UNBOUND-CONF</a>]</span>, which is off by default. Such checks are not
 consistent with <span><a href="https://rfc-editor.org/rfc/rfc6840#section-5.11" class="relref">Section 5.11</a> of [<a href="#RFC6840" class="cite xref">RFC6840</a>]</span>, and will cause Reduced
 Responses to fail validation. Implementations that offer such checks
-<span class="bcp14">SHOULD</span> apply them only to responses received over a stream transport.<a href="#section-4.1-2" class="pilcrow">¶</a></p>
+<span class="bcp14">SHOULD</span> apply them only to responses received from authoritative servers
+over a stream transport.<a href="#section-4.1-2" class="pilcrow">¶</a></p>
 <p id="section-4.1-3">This does not weaken protection against downgrade for validators that
 want it. Every signature is available over a stream transport, and a
 validator that cares about downgrade uses one (<a href="#local-policy" class="auto internal xref">Section 4.2</a>). A
@@ -1612,10 +1616,38 @@ zones whose Reference Algorithm Set includes algorithms its clients
 are expected to require, or <span class="bcp14">SHOULD</span> repeat a query over a stream
 transport on receiving the Extended DNS Error defined in this
 document.<a href="#section-4.3-2" class="pilcrow">¶</a></p>
-<p id="section-4.3-3">A forwarder that caches without validating, and serves validators
-further downstream, is in the same position. <span>[<a href="#INFER" class="cite xref">INFER</a>]</span> (Section 5.4)
-identifies the same problem for its own mechanism, and notes that such
-forwarders are common.<a href="#section-4.3-3" class="pilcrow">¶</a></p>
+<p id="section-4.3-3">Repeating a query on receiving the Extended DNS Error does not require
+a resolver to know which zones are signed, or with which algorithms.
+A resolver that does not validate can therefore obtain a full set of
+signatures, from servers that send that Extended DNS Error, without
+using a stream transport for every query.<a href="#section-4.3-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="forwarding">
+<section id="section-4.4">
+        <h3 id="name-validators-behind-other-res">
+<a href="#section-4.4" class="section-number selfRef">4.4. </a><a href="#name-validators-behind-other-res" class="section-name selfRef">Validators Behind Other Resolvers</a>
+        </h3>
+<p id="section-4.4-1">Some validators send their queries to an upstream resolver or
+forwarder, and not to authoritative servers. <span>[<a href="#INFER" class="cite xref">INFER</a>]</span> (Section 5.4)
+identifies the same problem for its own mechanism, and notes that
+forwarders that cache without validating are common.<a href="#section-4.4-1" class="pilcrow">¶</a></p>
+<p id="section-4.4-2">A validator of this kind that accepts any valid signature is not
+affected by this document. The signatures that remain in a Reduced
+Response are sufficient, whichever resolvers the response has passed
+through.<a href="#section-4.4-2" class="pilcrow">¶</a></p>
+<p id="section-4.4-3">A validator of this kind with a local algorithm policy might be
+affected. It cannot choose the transport that is used to query the
+authoritative servers. Using a stream transport to reach its upstream
+resolver does not help if that resolver received a Reduced Response
+over UDP and did not follow the advice in <a href="#caching" class="auto internal xref">Section 4.3</a>. Only the
+resolver that queries the authoritative servers can obtain the
+omitted signatures.<a href="#section-4.4-3" class="pilcrow">¶</a></p>
+<p id="section-4.4-4">Such a validator <span class="bcp14">SHOULD NOT</span> apply a local algorithm policy unless it
+is known that the resolvers it depends on obtain a full set of
+signatures, or it is able to query authoritative servers itself when a
+signature it requires is missing. Otherwise, authentic data might be
+treated as bogus.<a href="#section-4.4-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2184,8 +2216,14 @@ only traditional algorithm is ECDSA P-384, and how that could change.<a href="#a
 draft-jabley-dnsop-pq-dnssec-transition.<a href="#appendix-C.1-4" class="pilcrow">¶</a></p>
 <p id="appendix-C.1-5">Spelled RRSet consistently, named the models used in the note on the
 use of AI tools, and added this change history.<a href="#appendix-C.1-5" class="pilcrow">¶</a></p>
-<p id="appendix-C.1-6">Split the abstract into paragraphs. Updated the references to
-companion drafts.<a href="#appendix-C.1-6" class="pilcrow">¶</a></p>
+<p id="appendix-C.1-6">Described the consequences for validators that send their queries
+through other resolvers, and advised them not to apply a local
+algorithm policy unless they can obtain a full set of signatures.
+Noted that a resolver that does not validate can also obtain one
+without using a stream transport for every query. Acknowledged Philip
+Homburg, who raised both points.<a href="#appendix-C.1-6" class="pilcrow">¶</a></p>
+<p id="appendix-C.1-7">Split the abstract into paragraphs. Updated the references to
+companion drafts.<a href="#appendix-C.1-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2195,14 +2233,17 @@ companion drafts.<a href="#appendix-C.1-6" class="pilcrow">¶</a></p>
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-D-1">This document was prepared with the help of two AI tools. Claude Code
+<p id="appendix-D-1">Philip Homburg reviewed this document, and described the difficulties
+that it could cause for validators that send their queries through
+other resolvers.<a href="#appendix-D-1" class="pilcrow">¶</a></p>
+<p id="appendix-D-2">This document was prepared with the help of two AI tools. Claude Code
 (Claude Opus 5.5, Anthropic) was used to explore ideas, to research prior work, to
 check statements about other documents and IANA registries, and to
 check the document for internal consistency. Lumo (Lumo Max 2.0, Proton) was
 used for an independent review of the document before submission. The
 text was written and edited by the author and by both tools, and it is
 difficult to assess precisely how much each contributed. The author
-reviewed the final text and is responsible for its content.<a href="#appendix-D-1" class="pilcrow">¶</a></p>
+reviewed the final text and is responsible for its content.<a href="#appendix-D-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">
