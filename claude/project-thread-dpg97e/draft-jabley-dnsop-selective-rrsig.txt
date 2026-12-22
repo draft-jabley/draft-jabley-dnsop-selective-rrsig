@@ -697,9 +697,9 @@ Table of Contents
    [I-D.jabley-dnsop-pq-dnssec-transition]
               Abley, J., "A Transition Plan for Post-Quantum DNSSEC",
               Work in Progress, Internet-Draft, draft-jabley-dnsop-pq-
-              dnssec-transition-00, 2026,
+              dnssec-transition-01, 2026,
               <https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-
-              pq-dnssec-transition-00>.
+              pq-dnssec-transition-01>.
 
    [I-D.johani-dnsop-dnssec-alg-split]
               Stenstam, J., "Algorithm-Split DNSSEC: KSK/ZSK Algorithm
@@ -887,6 +887,8 @@ C.1.  draft-jabley-dnsop-selective-rrsig-01
 
    Spelled RRSet consistently, named the models used in the note on the
    use of AI tools, and added this change history.
+
+   Updated the references to companion drafts.
 
 Acknowledgments
 
