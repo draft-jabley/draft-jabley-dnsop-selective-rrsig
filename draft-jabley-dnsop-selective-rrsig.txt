@@ -4,9 +4,9 @@
 
 Domain Name System Operations                                   J. Abley
 Internet-Draft                                                Cloudflare
-Updates: 4035 (if approved)                             21 December 2026
+Updates: 4035 (if approved)                             22 December 2026
 Intended status: Standards Track                                        
-Expires: 24 June 2027
+Expires: 25 June 2027
 
 
   Selective Inclusion of DNSSEC Signatures in Authoritative Responses
@@ -62,7 +62,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 24 June 2027.
+   This Internet-Draft will expire on 25 June 2027.
 
 Copyright Notice
 
@@ -191,15 +191,23 @@ Table of Contents
       value of the "Implement for DNSSEC Validation" column in
       [DNSKEY-IANA] is "MUST" [RFC9904].
 
-   Reference Algorithm Set:  For a zone with a DS RRSet in its parent,
-      the set of algorithms that appear in that DS RRSet (for a
-      validator, the authenticated DS RRSet).  For a zone with no DS
-      RRSet, such as the root zone, the set of algorithms of the trust
-      anchors for that zone: for a validator, those it has configured;
-      for an authoritative server, which cannot know what each validator
-      has configured, those published for the zone by its operator.  The
-      two coincide except while the algorithms of a zone's trust anchors
-      are being changed.  The same definition is used in
+   Reference Algorithm Set:  For a validator, the set of algorithms that
+      it relies on to authenticate a zone's apex DNSKEY RRSet.  Where
+      the validator relies on locally configured trust anchors for the
+      zone, as it does for the root zone, these are the algorithms of
+      those trust anchors.  Otherwise, they are the algorithms that
+      appear in the authenticated DS RRSet in the zone's parent.  Where
+      both are available, which of them a validator uses is its own
+      choice (Section 5.10 of [RFC6840]).
+
+      An authoritative server cannot know which trust anchors a
+      validator has configured.  For an authoritative server, the
+      Reference Algorithm Set is the set of algorithms in the DS RRSet
+      in the zone's parent or, for a zone with no DS RRSet, such as the
+      root zone, the set of algorithms of the trust anchors published
+      for the zone by its operator.
+
+      The definition for a validator is also used in
       [I-D.jabley-dnsop-local-signing-algorithm-policy].
 
    Reduced Response:  A response from which an authoritative server has
@@ -230,10 +238,20 @@ Table of Contents
    If no RRSIG record that satisfies both conditions covers the RRSet,
    the server MUST NOT omit any RRSIG record covering that RRSet.
 
-   For a zone with no DS RRSet, an authoritative server SHOULD NOT omit
-   any RRSIG records while the algorithms of the zone's published trust
-   anchors are being changed, since validators may then have configured
-   trust anchors that differ from those published.
+   Validators do not all learn of a change to a zone's DS RRSet or
+   published trust anchors at the same time.  While the Reference
+   Algorithm Set for a zone is being changed, an authoritative server
+   MUST treat an algorithm as a member of it only if the algorithm is a
+   member both before and after the change.  A change to a DS RRSet is
+   complete when the previous DS RRSet has expired from caches.  A
+   change to published trust anchors is complete when the operator of
+   the zone no longer expects validators to rely on the previous ones.
+
+   For example, while a post-quantum algorithm is being added to the
+   trust anchors of a zone that has a traditional one, the traditional
+   algorithm is a member throughout, and post-quantum signatures can be
+   omitted.  While one algorithm is being directly replaced by another,
+   neither is, and no signatures can be omitted.
 
    The intention of this rule is that every validator conforming to
    [RFC9904] is able to validate each RRSet in a Reduced Response, using
@@ -320,6 +338,12 @@ Table of Contents
    validator that cares about downgrade uses one (Section 4.2).  A
    validator that relies on UDP accepts any valid signature in any case.
 
+   A validator that relies on locally configured trust anchors for a
+   zone, but not on one for every algorithm in the zone's DS RRSet or
+   published trust anchors, might receive a Reduced Response with no
+   signature that it can use.  Such a validator SHOULD send queries to
+   the authoritative servers for that zone over a stream transport.
+
 4.2.  Validators with a Local Algorithm Policy
 
    A validator might adopt a local policy that requires, for zones whose
@@ -405,7 +429,14 @@ Table of Contents
    cached, and TCP fallback is expected to be adequate for them.
 
    A zone whose Reference Algorithm Set contains no Validation-Mandatory
-   Algorithm cannot benefit from this document.
+   Algorithm cannot benefit from this document.  For example, at the
+   time of writing the "Implement for DNSSEC Validation" value in
+   [DNSKEY-IANA] for ECDSA P-384 (14) is "RECOMMENDED", so signatures
+   cannot be omitted for a zone whose only traditional algorithm is
+   ECDSA P-384.  If that algorithm proves to be widely deployed and
+   suitable for general use, its status could be changed to "MUST" by
+   Standards Action (Section 2.2 of [RFC9904]), and this document would
+   then apply to such a zone without modification.
 
 5.3.  Effect over a Transition
 
@@ -514,9 +545,9 @@ Table of Contents
    attacker did not already have.
 
    A validator that wants protection against compromise of the
-   traditional algorithm needs a local policy keyed on the zone's DS
-   RRSet (Section 4) and a chain of trust that is signed with the post-
-   quantum algorithm from its trust anchor down
+   traditional algorithm needs a local policy keyed on the Reference
+   Algorithm Set (Section 4) and a chain of trust that is signed with
+   the post-quantum algorithm from its trust anchor down
    ([I-D.jabley-dnsop-pq-dnssec-transition]).  It retrieves the
    signatures it requires over a stream transport, where this document
    ensures that they are always available.
