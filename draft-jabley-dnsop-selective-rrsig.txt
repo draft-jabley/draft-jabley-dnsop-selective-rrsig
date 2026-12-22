@@ -95,6 +95,7 @@ Table of Contents
      4.1.  Validators
      4.2.  Validators with a Local Algorithm Policy
      4.3.  Caching
+     4.4.  Validators Behind Other Resolvers
    5.  Operational Considerations
      5.1.  Selecting Responses to Reduce
      5.2.  Responses That Cannot Be Reduced
@@ -336,7 +337,8 @@ Table of Contents
    is off by default.  Such checks are not consistent with Section 5.11
    of [RFC6840], and will cause Reduced Responses to fail validation.
    Implementations that offer such checks SHOULD apply them only to
-   responses received over a stream transport.
+   responses received from authoritative servers over a stream
+   transport.
 
    This does not weaken protection against downgrade for validators that
    want it.  Every signature is available over a stream transport, and a
@@ -385,10 +387,37 @@ Table of Contents
    transport on receiving the Extended DNS Error defined in this
    document.
 
-   A forwarder that caches without validating, and serves validators
-   further downstream, is in the same position.  [INFER] (Section 5.4)
-   identifies the same problem for its own mechanism, and notes that
-   such forwarders are common.
+   Repeating a query on receiving the Extended DNS Error does not
+   require a resolver to know which zones are signed, or with which
+   algorithms.  A resolver that does not validate can therefore obtain a
+   full set of signatures, from servers that send that Extended DNS
+   Error, without using a stream transport for every query.
+
+4.4.  Validators Behind Other Resolvers
+
+   Some validators send their queries to an upstream resolver or
+   forwarder, and not to authoritative servers.
+
+   A validator of this kind that accepts any valid signature is not
+   affected by this document.  The signatures that remain in a Reduced
+   Response are sufficient, whichever resolvers the response has passed
+   through.
+
+   A validator of this kind with a local algorithm policy might be
+   affected.  It cannot choose the transport that is used to query the
+   authoritative servers.  Using a stream transport to reach its
+   upstream resolver does not help if that resolver received a Reduced
+   Response over UDP and did not follow the advice in Section 4.3.  Only
+   the resolver that queries the authoritative servers can obtain the
+   omitted signatures.  [INFER] (Section 5.4) identifies the same
+   problem for its own mechanism, and notes that forwarders that cache
+   without validating are common.
+
+   Such a validator SHOULD NOT apply a local algorithm policy unless it
+   is known that the resolvers it depends on obtain a full set of
+   signatures, or it is able to query authoritative servers itself when
+   a signature it requires is missing.  Otherwise, authentic data might
+   be treated as bogus.
 
 5.  Operational Considerations
 
@@ -891,10 +920,21 @@ C.1.  draft-jabley-dnsop-selective-rrsig-01
    Spelled RRSet consistently, named the models used in the note on the
    use of AI tools, and added this change history.
 
+   Described the consequences for validators that send their queries
+   through other resolvers, and advised them not to apply a local
+   algorithm policy unless they can obtain a full set of signatures.
+   Noted that a resolver that does not validate can also obtain one
+   without using a stream transport for every query.  Acknowledged
+   Philip Homburg, who raised both points.
+
    Split the abstract into paragraphs.  Updated the references to
    companion drafts.
 
 Acknowledgments
+
+   Philip Homburg reviewed this document, and described the difficulties
+   that it could cause for validators that send their queries through
+   other resolvers.
 
    This document was prepared with the help of two AI tools.  Claude
    Code (Claude Opus 5.5, Anthropic) was used to explore ideas, to
